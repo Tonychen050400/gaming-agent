@@ -1,6 +1,8 @@
-# gaming-agent
+# strategos
 
-Tactical reasoning agents for **Into the Breach** (ITB) — an LLM + bounded-search hybrid, with the goal of measuring how well frontier LLMs reason under perfect information when per-turn decisions admit a "correct" answer.
+An LLM agent for the **strategic-game-player archetype** — one LLM-prior + bounded-search architecture, evaluated across four strategic genres (4X / RTS / turn-based tactics / card) to measure (a) whether reasoning skills transfer across genres and (b) which reasoning sub-skills LLMs are systematically weak on.
+
+The target is not "an agent that plays game X." It is an agent that plays *the kind of game a strategy player plays*.
 
 This repo is exploratory research. See:
 - [init.md](init.md) — motivation, research question, prior work, scope.
@@ -8,24 +10,29 @@ This repo is exploratory research. See:
 
 ## Status
 
-Phase 0 (simulator scout) — not started. The first deliverable is a one-page decision memo in `sim/decision.md` covering candidate sim paths (existing Python sim, ITB Mod Loader IPC, memory-reading, clean-room reimplementation) and the pick.
+Phase 0 (four-genre simulator scout) — not started. First deliverable: per-game scout notes in `sim/<game>/scout.md` and a `sim/decision.md` picking the two MVP games from {Unciv, MicroRTS, Into the Breach, Slay the Spire 2}.
 
 ## Repository layout (planned)
 
 ```
-gaming-agent/
-├── init.md              # research framing
-├── plan.md              # phased roadmap
-├── sim/                 # ITB simulator (Phase 0)
+strategos/
+├── init.md                  # research framing
+├── plan.md                  # phased roadmap
+├── sim/
+│   ├── unciv/               # 4X
+│   ├── microrts/            # RTS
+│   ├── itb/                 # turn-based tactics
+│   ├── sts/                 # card (STS2, fallback STS1)
+│   └── common/              # shared State / LegalAction / Reward interfaces
 ├── agents/
-│   ├── baselines/       # random, greedy, MCTS
-│   ├── llm/             # zero-shot LLM agents
-│   └── hybrid/          # LLM-prior + search
+│   ├── baselines/           # random, greedy, MCTS (per game)
+│   ├── llm/                 # zero-shot LLM (one scaffold, four games)
+│   └── hybrid/              # LLM-prior + bounded search
 ├── eval/
-│   ├── puzzles/         # curated single-turn puzzles w/ optima
-│   └── runs/            # full-mission and full-island runs
-├── prompts/             # prompt templates & few-shot examples
-└── results/             # trajectories, metrics, plots
+│   ├── puzzles/             # per-game puzzles tagged by skill axis
+│   └── runs/                # full-game evaluations
+├── prompts/                 # shared scaffold + per-game state serializers
+└── results/                 # trajectories, metrics, plots
 ```
 
 Most of these don't exist yet. They land as their phase comes up.
@@ -36,12 +43,16 @@ Nothing to run yet. Once Phase 0 completes:
 
 ```bash
 pip install -e .
-python -m sim.demo                              # random agent through one mission
-python -m agents.baselines.random --mission tutorial_1
+python -m sim.itb.demo                          # random agent through one mission
+python -m agents.baselines.random --game itb --mission tutorial_1
 ```
+
+## Naming
+
+Not to be confused with [`lmgame-org/GamingAgent`](https://github.com/lmgame-org/GamingAgent) (ICLR 2026), which covers puzzles, platformers, RPG, and adventure — *not* strategic genres. This repo's scope is the strategic-game space they explicitly left open.
 
 ## Not in scope
 
 - Pixel-in / vision-language agents — state encoding is structured text.
-- A new benchmark suite — this is one game, studied deeply.
-- Leaderboard chasing — there is no ITB leaderboard. The contribution is a clean reasoning measurement and a hybrid method.
+- Coverage-only benchmarks — DSGBench already covers six strategic games. Our contribution is per-skill mechanism and cross-genre transfer, not breadth.
+- Leaderboard chasing on any single game.
