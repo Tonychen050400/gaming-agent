@@ -1,0 +1,85 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging / install
+*.manifest
+*.spec
+
+# Testing & coverage
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.hypothesis/
+
+# Type checkers / linters
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.dmypy.json
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDEs / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+*.local
+
+# Project-specific
+results/
+runs/
+logs/
+*.log
+checkpoints/
+wandb/
+mlruns/
+
+# LLM API caches (Phase 2 caching layer writes here)
+.cache/
+llm_cache/
+
+# Large data / trajectories
+*.pkl
+*.pt
+*.bin
+*.parquet
+data/raw/
+data/interim/
+
+# Claude Code / Claude artifacts
+.claude/
+CLAUDE.md
